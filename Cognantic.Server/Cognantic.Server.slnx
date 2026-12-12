@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="Cognantic.API/Cognantic.API.csproj" />
+  <Project Path="Cognantic.Application/Cognantic.Application.csproj" Id="0ee71b32-196c-4a06-8220-6482cc74c3e3" />
+  <Project Path="Cognantic.Domain/Cognantic.Domain.csproj" Id="9cc4fada-5eff-4b2c-82a2-2eafba0cc271" />
+  <Project Path="Cognantic.Infrastucture/Cognantic.Infrastructure.csproj" Id="ba814950-c1ca-4812-ac7d-096c2e15f257" />
+</Solution>

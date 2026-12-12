@@ -1,0 +1,61 @@
+# Frontend generated files
+node_modules/
+dist/
+dist-ssr/
+
+# .NET generated files
+[Bb]in/
+[Oo]bj/
+.vs/
+
+# Local developer settings
+*.user
+*.suo
+*.local
+*.csproj.Backup.tmp
+
+# Environment configuration
+.env
+.env.*
+!.env.example
+
+# Backend configuration
+appsettings.*.json
+!appsettings.Development.json
+
+# Database files and backups
+*.bak
+*.mdf
+*.ldf
+*.bacpac
+
+# Certificates and private keys
+*.pfx
+*.p12
+*.pem
+*.key
+
+# Logs and temporary files
+*.log
+*.tmp
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Restricted local material
+Original-Archives/
+Dependency-Backup/
+Quarantine/
+*.zip
+# P00 - Restricted original configuration
+/Cognantic.Server/Cognantic.API/appsettings.json
+/Cognantic.Server/Cognantic.API/appsettings.Development.json
+
+# P00 - Restricted original configuration
+/Cognantic.Server/Cognantic.API/appsettings.json
+/Cognantic.Server/Cognantic.API/appsettings.Development.json
+
+# P00 - Restricted original configuration
+/Cognantic.Server/Cognantic.API/appsettings.json
+/Cognantic.Server/Cognantic.API/appsettings.Development.json
