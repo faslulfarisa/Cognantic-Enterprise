@@ -1,0 +1,23 @@
+﻿Cognantic P00-04 - ZoomService Source Review
+2026-12-08 23:21:09 +05:30
+Source: Cognantic.Server/Cognantic.API/Service/ZoomService.cs
+
+=== SOURCE FINDINGS ===
+ZM-01: Direct external OAuth and meeting creation HTTP requests.
+ZM-02: No explicit provider-disable mechanism visible.
+ZM-03: Meeting duration hardcoded to 60 minutes.
+ZM-04: Join before host enabled and waiting room disabled.
+ZM-05: No explicit HTTP success-status validation before response parsing.
+ZM-06: No explicit credential validation before OAuth request construction.
+
+=== SOURCE CHECKSUM ===
+32E76F3B282F8A0E05C59C653A9FEE628AB0AB76E90A84339EB143B9DEDAAAFF
+
+Evidence classification: Source-inferred
+Runtime verification: NOT_VERIFIED
+External requests executed: NONE during this review
+Provider isolation: PENDING
+RM-02: OPEN - Candidate related observation
+Source changes: NONE during this review
+Owner review: PENDING
+

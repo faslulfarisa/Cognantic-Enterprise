@@ -1,0 +1,16 @@
+Cognantic P00-01 - Final Source Adoption Disposition
+
+Tested commit: 43463af71b9ecdd989135ede347fbb0b7a2c3bd7
+Tracked files: 146
+Unchanged: 138
+Documented changes: 8
+Unexplained candidate changes: 0
+
+Evidence references:
+P00-01-Final-Candidate-Reconciliation-Reviewed.csv
+P00-01-Consolidated-Modification-Manifest.csv
+P00-01-Migration-Modification-Manifest.csv
+P00-01-Final-Exclusion-Manifest.csv
+
+Original upstream Git SHA: UNRESOLVED
+Final owner disposition: PENDING REVIEW

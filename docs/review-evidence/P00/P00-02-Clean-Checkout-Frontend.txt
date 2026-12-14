@@ -1,0 +1,32 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214165536
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 23412
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-02-Clean-Checkout-Frontend.txt
+
+
+
+
+
+Restore exit code: 0
+
+Build exit code: 0
+**********************
+Windows PowerShell transcript end
+End time: 20261214165612
+**********************
+

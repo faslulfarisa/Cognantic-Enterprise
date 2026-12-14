@@ -1,0 +1,22 @@
+﻿Cognantic P00-04 - SmtpEmailService Source Review
+2026-12-08 23:22:16 +05:30
+Source: Cognantic.Server/Cognantic.Infrastucture/Services/SmtpEmailService.cs
+
+=== SOURCE FINDINGS ===
+SM-01: SMTP delivery explicitly uses network delivery.
+SM-02: SMTP credentials obtained from EmailSettings.
+SM-03: No explicit provider-disable mechanism visible.
+SM-04: EnableSsl is hardcoded to true.
+SM-05: SMTP implementation is independent of the direct MailKit background dispatcher.
+SM-06: No local exception handling around SendMailAsync.
+
+=== SOURCE CHECKSUM ===
+B8E1E61D23B2772D99DFFE694C03A798F7988BCCD6B776D8A7456974B8722881
+
+Evidence classification: Source-inferred
+Runtime verification: NOT_VERIFIED
+External emails sent: NONE during this review
+Provider isolation: PENDING
+Source changes: NONE during this review
+Owner review: PENDING
+

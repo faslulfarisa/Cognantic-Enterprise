@@ -1,0 +1,77 @@
+﻿Cognantic P00-04 - Background Service Behavior
+2026-12-08 22:51:12 +05:30
+Source: Cognantic.API/BackgroundServices/MeetLinkDispacher.cs
+
+LineNumber Pattern     
+---------- -------     
+        24 ExecuteAsync
+        36 Task.Delay  
+        42 CreateScope 
+        43 DbContext   
+        60 Email       
+        62 Email       
+        66 Send        
+        67 Email       
+        68 Email       
+        70 Email       
+        72 Send        
+        73 Email       
+        74 Email       
+        76 Email       
+        82 Send        
+        85 SaveChanges 
+        88 Email       
+       110 Email       
+       112 Email       
+       113 Email       
+       114 Email       
+       115 Email       
+       116 Email       
+       117 Email       
+       128 Send        
+
+
+
+Runtime behavior: NOT_VERIFIED
+Provider isolation: PENDING
+Evidence classification: Developer-reported
+
+=== P00-04 FOLLOW-UP: OBSERVED BACKEND STARTUP ===
+Date: 2026-12-10
+
+A backend Development startup was observed during P00-03 runtime characterization.
+MeetLinkDispatcher activated automatically.
+Its database query failed because Cognantic.Patients.Email was absent.
+The backend was subsequently stopped.
+
+This failure does not establish provider isolation.
+No successful network-isolation test was performed.
+SMTP and Zoom outbound blocking remain NOT_VERIFIED.
+No firewall rules were changed as part of this observation.
+No provider-disable control has been verified.
+
+P00-04 DISPOSITION:
+OPEN - provider isolation, security clearance and owner approval remain pending.
+Further backend startup is not authorized until provider isolation is established.
+
+=== P00-04 CORRECTIVE FOLLOW-UP ===
+Date: 2026-12-14
+Tested commit: 43463af71b9ecdd989135ede347fbb0b7a2c3bd7
+
+MeetLinkDispatcher activated during backend startup.
+Database queries executed successfully against the rebuilt baseline schema.
+
+Disconnected network adapters and localhost-only TCP listeners were observed in isolation captures.
+
+Wi-Fi was active during a startup check and the final restart capture.
+No external TCP connection was observed in the captured snapshots.
+Continuous provider isolation and actual external dispatch absence remain NOT_VERIFIED.
+
+Evidence:
+P00-04-Provider-Isolation.txt
+P00-03-Final-Backend-Startup.txt
+P00-03-Database-Loss-Restart.txt
+
+No application remediation performed.
+Independent verification remains pending.
+

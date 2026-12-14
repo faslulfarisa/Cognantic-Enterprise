@@ -1,0 +1,54 @@
+﻿Cognantic P00 - Backend Configuration Key Inventory
+2026-12-08 22:36:31 +05:30
+
+=== appsettings.Development.json ===
+AccountId
+AllowedHosts
+Audience
+ClientId
+ClientSecret
+ConnectionStrings
+Default
+DefaultConnection
+Email
+EnableSsl
+FromEmail
+FromName
+Issuer
+Jwt
+Key
+Logging
+LogLevel
+Microsoft.AspNetCore
+Password
+SmtpHost
+SmtpPort
+Username
+Zoom
+
+=== appsettings.json ===
+Audience
+ConnectionStrings
+Default
+DefaultConnection
+Email
+EnableSsl
+FromEmail
+FromName
+Issuer
+Jwt
+Key
+Logging
+LogLevel
+Microsoft.AspNetCore
+Password
+SmtpHost
+SmtpPort
+Username
+
+Configuration values: NOT COLLECTED
+Method: Text-based key extraction
+Full JSON validation: PENDING
+Security scan: PENDING
+Evidence classification: Developer-reported
+

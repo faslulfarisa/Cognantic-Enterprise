@@ -1,0 +1,24 @@
+﻿Cognantic P00-04 / P00-07 - MeetLinkDispatcher Source Review
+2026-12-08 23:15:48 +05:30
+Source: Cognantic.Server/Cognantic.API/BackgroundServices/MeetLinkDispacher.cs
+
+=== SOURCE FINDINGS ===
+ML-01: Background service executes automatically with a 60-second delay between iterations.
+ML-02: Direct MailKit SMTP implementation bypasses IEmailService.
+ML-03: External SMTP host fallback exists.
+ML-04: Session LinkSentAt is modified and persisted using SaveChangesAsync.
+ML-05: Potential duplicate or missed notifications following partial delivery failures.
+ML-06: Candidate FromAddress versus FromEmail configuration mismatch.
+ML-07: Eligible sessions are active, scheduled, unsent and within a 13-17 minute notification window.
+ML-08: No explicit provider-disable switch visible in the reviewed implementation.
+
+=== SOURCE CHECKSUM ===
+39AABFAAF2E9544AD43A6CEBD206C39F9F62AF579A83AF026C28C31353A2B051
+
+Evidence classification: Source-inferred
+Runtime verification: NOT_VERIFIED
+Provider isolation: PENDING
+Legacy job disposition: Inventory and isolate
+Source changes: NONE during this review
+Owner review: PENDING
+

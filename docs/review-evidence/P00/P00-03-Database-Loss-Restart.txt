@@ -1,0 +1,257 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214172748
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 28924
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-03-Database-Loss-Restart.txt
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Disconnected
+
+
+
+LocalAddress LocalPort RemoteAddress RemotePort  State
+------------ --------- ------------- ----------  -----
+::1               5116 ::                     0 Listen
+127.0.0.1         5116 0.0.0.0                0 Listen
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>Get-Process Cognantic.API |
+Select-Object Id, Path
+
+   Id Path
+   -- ----
+29860 [P00_ROOT]\Source\Cognantic-main\Cognantic.Server\Cognantic.API\bin\...
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+-UseBasicParsing -TimeoutSec 15 |
+Select-Object StatusCode
+
+StatusCode
+----------
+       200
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>Get-Location
+
+Path
+----
+[P00_ROOT]\Source
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>Get-Process Cognantic.API |
+Format-List Id, Path
+
+
+Id   : 29860
+Path : [P00_ROOT]\Source\Cognantic-main\Cognantic.Server\Cognantic.API\bin\De
+       bug\net10.0\Cognantic.API.exe
+
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>Stop-Process -Id 29860
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Source> ]633;B
+PS>cd "[P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server"
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>dotnet run --project ".\Cognantic.API\Cognantic.API.csproj" --no-build --no-launch-profile --urls "http://127.0.0.1:5116"
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+]633;D;1]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>Get-Process Cognantic.API |
+Format-List Id, Path
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process name and call the cmdlet again.
+At line:1 char:1
++ Get-Process Cognantic.API |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.GetProcessCommand
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process name and call the cmdlet
+again.
+At line:1 char:1
++ Get-Process Cognantic.API |
++ ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.GetProcessCommand
+
+]633;D;1]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;95f67033-44b6-40fb-a8b0-bc6ee8b677a4PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+**********************
+Windows PowerShell transcript start
+Start time: 20261214181959
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 34720
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-03-Database-Loss-Restart.txt
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Get-Process Cognantic.API | Format-List Id, Path
+
+Get-NetAdapter | Format-Table Name, Status -AutoSize
+
+Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+-UseBasicParsing -TimeoutSec 15 |
+Select-Object StatusCode
+
+
+Id   : 33000
+Path : [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server\Cognantic.API\b
+       in\Debug\net10.0\Cognantic.API.exe
+
+
+
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Up
+
+
+
+StatusCode
+----------
+       200
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Get-Process Cognantic.API | Format-List Id, Path
+
+Get-NetAdapter | Format-Table Name, Status -AutoSize
+
+Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+-UseBasicParsing -TimeoutSec 15 |
+Select-Object StatusCode
+
+
+Id   : 33000
+Path : [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server\Cognantic.API\b
+       in\Debug\net10.0\Cognantic.API.exe
+
+
+
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Disconnected
+
+
+
+StatusCode
+----------
+       200
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+]633;D]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+]633;D]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>try {
+    sqlcmd -S ".\SQLEXPRESS" -E -C -d master -b -Q "ALTER DATABASE [CognanticDB] SET OFFLINE WITH ROLLBACK IMMEDIATE; SELECT name, state_desc FROM sys.databases WHERE name = 'CognanticDB';"
+
+    if ($LASTEXITCODE -ne 0) {
+        throw "Unable to take the synthetic database offline."
+    }
+
+    try {
+        Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+        -UseBasicParsing -TimeoutSec 15 |
+        Select-Object StatusCode
+    }
+    catch {
+        Write-Output "Database unavailable: $($_.Exception.Message)"
+    }
+}
+finally {
+    sqlcmd -S ".\SQLEXPRESS" -E -C -d master -b -Q "ALTER DATABASE [CognanticDB] SET ONLINE; SELECT name, state_desc FROM sys.databases WHERE name = 'CognanticDB';"
+}
+
+PS>TerminatingError(Invoke-WebRequest): "The remote server returned an error: (500) Internal Server Error."
+Database unavailable: The remote server returned an error: (500) Internal Server Error.
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+-UseBasicParsing -TimeoutSec 15 |
+Select-Object StatusCode
+
+StatusCode
+----------
+       200
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Get-Process Cognantic.API | Format-List Id, Path
+
+
+Id   : 32444
+Path : [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server\Cognantic.API\b
+       in\Debug\net10.0\Cognantic.API.exe
+
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+]633;D]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Invoke-WebRequest "http://127.0.0.1:5116/api/v1/Admin/stats" `
+-UseBasicParsing -TimeoutSec 15 |
+Select-Object StatusCode
+
+StatusCode
+----------
+       200
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cSource;0bf49a54-5a68-4de4-960d-e3c56efd2b55PS [P00_ROOT]\Source> ]633;B
+PS>Get-NetAdapter | Format-Table Name, Status -AutoSize
+
+Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
+Format-Table LocalAddress, LocalPort, RemoteAddress, RemotePort, State -AutoSize
+
+Stop-Transcript
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Up
+
+
+
+LocalAddress LocalPort RemoteAddress RemotePort  State
+------------ --------- ------------- ----------  -----
+127.0.0.1         5116 0.0.0.0                0 Listen
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261214212006
+**********************
+

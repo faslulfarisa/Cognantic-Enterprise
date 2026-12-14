@@ -1,0 +1,17 @@
+﻿Cognantic P00 - Configuration Key Inventory
+2026-12-08 22:35:02 +05:30
+
+=== appsettings.Development.json ===
+Configuration parsing failed - manual review required
+
+=== appsettings.json ===
+Configuration parsing failed - manual review required
+
+=== FRONTEND ENVIRONMENT KEYS ===
+VITE_API_URL
+VITE_ENV
+
+Configuration values: NOT COLLECTED
+Security scan: PENDING
+Evidence classification: Developer-reported
+

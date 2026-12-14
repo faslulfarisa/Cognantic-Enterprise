@@ -1,0 +1,42 @@
+﻿Cognantic P00-04 - Evidence Security Review
+2026-12-10 01:32:02 +05:30
+Evidence files scanned: 80
+Potential findings: 79
+External URL findings: 73
+Email address findings: 5
+Database target findings: 1
+Credential literal matches: 0
+Private key matches: 0
+
+=== DISPOSITION ===
+Preliminary evidence scan: COMPLETED
+Synthetic fixture references: IDENTIFIED
+Full sensitive data clearance: NOT_VERIFIED
+Public evidence publication: PENDING
+Provider isolation: PENDING
+P00-04 status: OPEN
+
+=== FINAL PATTERN-SCAN DISPOSITION ===
+Date: 2026-12-14
+Tested commit: 43463af71b9ecdd989135ede347fbb0b7a2c3bd7
+
+Email references reviewed: 4
+Disposition: UI placeholders and synthetic examples.
+
+Database target reviewed: 1
+Disposition: Local synthetic SQL Server configuration.
+
+Known sensitive credential matches: 0
+Unreadable source files: 0
+
+Provider isolation: Sampled; continuous isolation NOT_VERIFIED.
+Public evidence clearance: Pending final sanitized evidence review.
+Independent reviewer acceptance: PENDING.
+Role                                                                                                                                                                                                                                                             RecordCount
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- -----------
+patient                                                                                                                                                                                                                                                                    1
+therapist                                                                                                                                                                                                                                                                  1
+NonSyntheticEmailCount
+----------------------
+                     0
+

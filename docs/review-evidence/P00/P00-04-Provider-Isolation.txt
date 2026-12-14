@@ -1,0 +1,62 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261213202857
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 32600
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-04-Provider-Isolation.txt
+
+Name                         Status
+----                         ------
+Ethernet                     Disconnected
+Bluetooth Network Connection Disconnected
+Wi-Fi                        Disconnected
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261213202903
+**********************
+**********************
+Windows PowerShell transcript start
+Start time: 20261213203231
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 32600
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-04-Provider-Isolation.txt
+
+LocalAddress LocalPort RemoteAddress RemotePort  State
+------------ --------- ------------- ----------  -----
+::1               5116 ::                     0 Listen
+127.0.0.1         5116 0.0.0.0                0 Listen
+
+
+**********************
+Windows PowerShell transcript end
+End time: 20261213203232
+**********************
+

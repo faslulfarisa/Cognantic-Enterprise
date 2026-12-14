@@ -1,0 +1,163 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261214171824
+Username: [REDACTED]
+RunAs User: [REDACTED]
+Configuration Name: 
+Machine: [REDACTED]
+Host Application: [REDACTED]
+Process ID: 23412
+PSVersion: 5.1.26100.10248
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.26100.10248
+BuildVersion: 10.0.26100.10248
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+Transcript started, output file is [P00_ROOT]\Evidence\P00-03-Final-Backend-Startup.txt
+
+
+
+PS>TerminatingError(): "The pipeline has been stopped."
+>> TerminatingError(): "The pipeline has been stopped."
+]633;D;1]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;15faf412-7fe4-43c5-9401-33e1c0ba34a7PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>Get-NetAdapter |
+Format-Table Name, Status -AutoSize
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Up
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;15faf412-7fe4-43c5-9401-33e1c0ba34a7PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>Get-NetAdapter |
+Format-Table Name, Status -AutoSize
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Disconnected
+
+
+]633;D;0]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;15faf412-7fe4-43c5-9401-33e1c0ba34a7PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>$evidence = "[P00_ROOT]\Evidence"
+
+Start-Transcript -Path "$evidence\P00-03-Database-Loss-Restart.txt"
+
+Get-NetAdapter | Format-Table Name, Status -AutoSize
+
+Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
+Format-Table LocalAddress, LocalPort, RemoteAddress, RemotePort, State -AutoSize
+Transcript started, output file is [P00_ROOT]\Evidence\P00-03-Database-Loss-Restart.txt
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Up
+
+
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process name and call the cmdlet again.
+At line:7 char:38
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.GetProcessCommand
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process
+name and call the cmdlet again.
+At line:7 char:38
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], Proc
+   essCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.G
+   etProcessCommand
+
+PS>TerminatingError(Get-NetTCPConnection): "Cannot validate argument on parameter 'OwningProcess'. The argument is null. Provide a valid value for the argument, and then try running the command again."
+Get-NetTCPConnection : Cannot validate argument on parameter 'OwningProcess'. The argument is null. Provide a valid 
+value for the argument, and then try running the command again.
+At line:7 char:37
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-NetTCPConnection], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-NetTCPConnection
+Get-NetTCPConnection : Cannot validate argument on parameter 'OwningProcess'. The
+argument is null. Provide a valid value for the argument, and then try running the
+command again.
+At line:7 char:37
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-NetTCPConnection], ParameterBindingV
+   alidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-NetTCPConnection
+
+]633;D;1]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;15faf412-7fe4-43c5-9401-33e1c0ba34a7PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+PS>$evidence = "[P00_ROOT]\Evidence"
+
+Start-Transcript -Path "$evidence\P00-03-Database-Loss-Restart.txt"
+
+Get-NetAdapter | Format-Table Name, Status -AutoSize
+
+Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
+Format-Table LocalAddress, LocalPort, RemoteAddress, RemotePort, State -AutoSize
+PS>TerminatingError(Start-Transcript): "Transcription cannot be started."
+Start-Transcript : Transcription cannot be started.
+At line:3 char:1
++ Start-Transcript -Path "$evidence\P00-03-Database-Loss-Restart.txt"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Start-Transcript], PSInvalidOperationException
+    + FullyQualifiedErrorId : CannotStartTranscription,Microsoft.PowerShell.Commands.StartTranscriptCommand
+Start-Transcript : Transcription cannot be started.
+At line:3 char:1
++ Start-Transcript -Path "$evidence\P00-03-Database-Loss-Restart.txt"
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidOperation: (:) [Start-Transcript], PSInvalidOperati
+   onException
+    + FullyQualifiedErrorId : CannotStartTranscription,Microsoft.PowerShell.Commands.Sta
+   rtTranscriptCommand
+
+
+Name     Status
+----     ------
+Ethernet Disconnected
+Wi-Fi    Up
+
+
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process name and call the cmdlet again.
+At line:7 char:38
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], ProcessCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.GetProcessCommand
+Get-Process : Cannot find a process with the name "Cognantic.API". Verify the process
+name and call the cmdlet again.
+At line:7 char:38
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                      ~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (Cognantic.API:String) [Get-Process], Proc
+   essCommandException
+    + FullyQualifiedErrorId : NoProcessFoundForGivenName,Microsoft.PowerShell.Commands.G
+   etProcessCommand
+
+PS>TerminatingError(Get-NetTCPConnection): "Cannot validate argument on parameter 'OwningProcess'. The argument is null. Provide a valid value for the argument, and then try running the command again."
+Get-NetTCPConnection : Cannot validate argument on parameter 'OwningProcess'. The argument is null. Provide a valid 
+value for the argument, and then try running the command again.
+At line:7 char:37
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-NetTCPConnection], ParameterBindingValidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-NetTCPConnection
+Get-NetTCPConnection : Cannot validate argument on parameter 'OwningProcess'. The
+argument is null. Provide a valid value for the argument, and then try running the
+command again.
+At line:7 char:37
++ Get-NetTCPConnection -OwningProcess (Get-Process Cognantic.API).Id |
++                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : InvalidData: (:) [Get-NetTCPConnection], ParameterBindingV
+   alidationException
+    + FullyQualifiedErrorId : ParameterArgumentValidationError,Get-NetTCPConnection
+
+]633;D;1]633;A]633;P;Cwd=D:\x5cZyabo\x5cCognantic-P00\x5cVerification\x5cCognantic-P00\x5cCognantic.Server;15faf412-7fe4-43c5-9401-33e1c0ba34a7PS [P00_ROOT]\Verification\Cognantic-P00\Cognantic.Server> ]633;B
+

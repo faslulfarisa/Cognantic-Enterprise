@@ -1,0 +1,56 @@
+Cognantic P00-05 - Final Workflow Characterization
+
+Tested commit: 43463af71b9ecdd989135ede347fbb0b7a2c3bd7
+
+Patient:
+Registration, login, intake, clinician matching and appointment selection observed.
+Payment completion and session lifecycle not verified.
+Reuse verdict: Adapt existing patient workflow and replace unsafe booking/payment logic.
+
+Clinician:
+Registration, login, schedule and patient requests observed.
+Request acceptance developer-reported.
+Personal time-block persistence not demonstrated.
+Reuse verdict: Adapt clinician workflow; replace scheduling implementation.
+
+Admin:
+Onboarding pipeline and clinician approval observed.
+Access without a distinct admin login observed.
+Reuse verdict: Adapt administrative workflow; replace authorization controls.
+
+Desktop and narrow-screen characterization completed.
+UI gaps: Navigation and dashboard content clipping; sign-out accessibility issue.
+UI corrections: NOT_EXECUTED
+
+Financial sandbox: NOT_APPROVED
+Payment, settlement and withdrawal completion: NOT_VERIFIED
+
+Source references:
+AuthController.cs
+PatientController.cs
+ClinicianController.cs
+AdminController.cs
+SessionController.cs
+FinderFlow.tsx
+ScheduleManager.tsx
+AdminPage.tsx
+
+Detailed source evidence:
+P00-07-Consolidated-Remediation-Inventory.txt
+
+Evidence classification:
+Developer-reported runtime results supported by available screenshots.
+Independent reviewer acceptance: PENDING
+
+Screenshot references:
+P00-05-Admin-Clinician-Approval.png.png
+P00-05-Admin-Narrow.png.png
+P00-05-Admin-Unauthenticated-Access.png
+P00-05-Available-Appointment-Slots.png
+P00-05-Clinician-Narrow.png.png
+P00-05-Clinician-Patient-Request.png
+P00-05-Clinician-Registration-Login.png.png
+P00-05-Patient-Clinician-Matching.png
+P00-05-Patient-Matching-Empty-State.png.png
+P00-05-Patient-Narrow.png.png
+P00-05-Patient-Registration-Login.png.png
