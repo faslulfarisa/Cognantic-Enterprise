@@ -13,7 +13,7 @@ using MediatR;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ProjectCognantic.API.Controllers.v1;
-
+[NonController]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class ClinicianController : ControllerBase

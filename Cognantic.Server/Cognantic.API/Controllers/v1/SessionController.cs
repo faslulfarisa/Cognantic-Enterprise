@@ -8,7 +8,7 @@ using Cognantic.API.Services;
 using Cognantic.Infrastructure.Persistence;
 
 namespace Cognantic.API.Controllers.v1;
-
+[NonController]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class SessionsController : ControllerBase

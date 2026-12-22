@@ -1,7 +1,7 @@
 ﻿using Cognantic.Application.Features.Matches;
 using MediatR;
 using Microsoft.AspNetCore.Mvc;
-
+[NonController]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class MatchController : ControllerBase

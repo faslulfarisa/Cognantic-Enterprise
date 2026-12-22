@@ -7,7 +7,7 @@ using Cognantic.Application.Features.Wallet.TopUp;
 using Cognantic.Application.Features.Wallet.Withdraw;
 
 namespace Cognantic.API.Controllers;
-
+[NonController]
 [ApiController]
 [Route("api/v1/[controller]")]
 public class WalletController : ControllerBase
