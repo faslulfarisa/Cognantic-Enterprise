@@ -1,5 +1,6 @@
 import React from 'react'
 import type { ViewType, AuthRole } from '../types/app'
+import { useAuth } from '../context/AuthContext'
 
 interface Props {
   view:             ViewType
@@ -29,22 +30,59 @@ const Header: React.FC<Props> = ({
   view, setView, openAuth,
   isAuthenticated = false, userName, onLogout,
 }) => {
-  const handleNav = (id: string) => {
-    if (id === 'patient-auth') {
-      isAuthenticated ? setView('patient') : openAuth('patient')
-    } else if (id === 'therapist-auth') {
-      isAuthenticated ? setView('therapist') : openAuth('therapist')
-    } else {
-      setView(id as ViewType)
+ const { user } = useAuth()
+
+// Check administration grants returned by the backend.
+const canAccessAdmin =
+  isAuthenticated &&
+  (user?.grants.some(grant =>
+    (grant.role === 1 && grant.branchId === null) ||
+    (grant.role === 2 && grant.branchId !== null)
+  ) ?? false)
+
+// Show administration navigation only to authorized administrators.
+const visibleNavItems = NAV_ITEMS.filter(
+  item => item.id !== 'admin' || canAccessAdmin
+)
+
+const handleNav = (id: string) => {
+  if (id === 'patient-auth') {
+    isAuthenticated
+      ? setView('patient')
+      : openAuth('patient')
+
+    return
+  }
+
+  if (id === 'therapist-auth') {
+    setView('therapist')
+    return
+  }
+
+  if (id === 'admin') {
+    if (canAccessAdmin) {
+      setView('admin')
     }
+
+    return
   }
 
-  const isActive = (id: string) => {
-    if (id === 'patient-auth')   return view === 'patient'
-    if (id === 'therapist-auth') return view === 'therapist'
-    return view === id
+  if (id === 'home') {
+    setView('home')
+  }
+}
+
+const isActive = (id: string) => {
+  if (id === 'patient-auth') {
+    return view === 'patient'
   }
 
+  if (id === 'therapist-auth') {
+    return view === 'therapist'
+  }
+
+  return view === id
+}
   return (
     <header
       className="glass-header"
@@ -81,10 +119,11 @@ const Header: React.FC<Props> = ({
         padding: '5px', borderRadius: 18, gap: 3,
         border: '1px solid rgba(154,165,123,0.15)',
       }}>
-        {NAV_ITEMS.map(item => (
+        {visibleNavItems.map(item => (
           <button
             key={item.id}
             onClick={() => handleNav(item.id)}
+            aria-current={isActive(item.id) ? 'page' : undefined}
             style={{
               padding: '9px 20px', borderRadius: 13, border: 'none',
               fontFamily: 'var(--font-sans)', fontWeight: 700, fontSize: 11,

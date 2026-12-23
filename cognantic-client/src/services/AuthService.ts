@@ -1,40 +1,58 @@
-// src/services/AuthService.ts
-// Routes: api/v1/Auth/*  (AuthController)
-//
-// POST /api/v1/Auth/login          { email, password }
-// POST /api/v1/Auth/register       { fullName, email, password, role }
-// POST /api/v1/Auth/forgot-password { email }  → OTP sent by email; token NOT in response
-// POST /api/v1/Auth/reset-password  { email, token, newPassword }
-
 import apiClient from '../lib/api/apiClient'
 import type {
-  LoginResponse,
-  RegisterResponse,
+  AuthUser,
   ForgotPasswordResponse,
-  ResetPasswordResponse,
 } from '../types'
 
 const authService = {
-  login: (email: string, password: string): Promise<LoginResponse> =>
-    apiClient.post('/Auth/login', { email, password }),
-
-  register: (
-    fullName: string,
-    email:    string,
+  login: async (
+    email: string,
     password: string,
-    role:     string,
-  ): Promise<RegisterResponse> =>
-    apiClient.post('/Auth/register', { fullName, email, password, role }),
+  ): Promise<void> => {
+    await apiClient.post('/auth/login', {
+      email,
+      password,
+    })
+  },
 
-  forgotPassword: (email: string): Promise<ForgotPasswordResponse> =>
-    apiClient.post('/Auth/forgot-password', { email }),
+  me: (): Promise<AuthUser> =>
+    apiClient.get<AuthUser, AuthUser>('/auth/me'),
 
-  resetPassword: (
-    email:       string,
-    token:       string,
+  logout: async (): Promise<void> => {
+    await apiClient.post('/auth/logout')
+  },
+
+  forgotPassword: (
+    email: string,
+  ): Promise<ForgotPasswordResponse> =>
+    apiClient.post<
+      ForgotPasswordResponse,
+      ForgotPasswordResponse
+    >('/auth/forgot-password', { email }),
+
+  resetPassword: async (
+    challengeId: string,
+    token: string,
     newPassword: string,
-  ): Promise<ResetPasswordResponse> =>
-    apiClient.post('/Auth/reset-password', { email, token, newPassword }),
+  ): Promise<void> => {
+    await apiClient.post('/auth/reset-password', {
+      challengeId,
+      token,
+      newPassword,
+    })
+  },
+
+  completeEnrollment: async (
+    challengeId: string,
+    token: string,
+    newPassword: string,
+  ): Promise<void> => {
+    await apiClient.post('/auth/complete-enrollment', {
+      challengeId,
+      token,
+      newPassword,
+    })
+  },
 }
 
 export default authService

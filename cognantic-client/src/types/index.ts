@@ -10,8 +10,18 @@ export interface LoginResponse   { token: string; refreshToken: string; user: Us
 export interface RegisterResponse { id: string; message: string }
 export interface ForgotPasswordResponse { message: string }
 export interface ResetPasswordResponse  { message: string }
-export interface AuthUser { id: string; name: string; email: string; role: string; avatarUrl?: string | null }
+export interface StaffGrant {
+  organizationId: string
+  branchId: string | null
+  role: number
+}
 
+export interface AuthUser {
+  id: string
+  name: string
+  email: string
+  grants: StaffGrant[]
+}
 // ── Patient Dashboard ──────────────────────────────────────────────
 export interface ActiveClinicianDto {
   clinicianId:     string
