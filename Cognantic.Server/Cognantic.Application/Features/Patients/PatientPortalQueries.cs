@@ -32,6 +32,12 @@ public class PatientPortalQueriesHandler :
     IRequestHandler<GetPatientPortalIdentityQuery,
         PatientPortalResponse?>
 {
+    private sealed class OwnedPatientIdentity
+{
+    public Guid Id { get; init; }
+    public Guid OrganizationId { get; init; }
+    public string OrganizationName { get; init; } = string.Empty;
+}
     private readonly ICognanticDbContext _context;
 
     public PatientPortalQueriesHandler(
@@ -41,8 +47,8 @@ public class PatientPortalQueriesHandler :
     }
 
     // Resolve patient ownership from the authenticated identity
-    private IQueryable<PatientPortalResponse> GetOwnedIdentities(
-        ClaimsPrincipal principal)
+   private IQueryable<OwnedPatientIdentity> GetOwnedIdentities(
+    ClaimsPrincipal principal)
     {
         var identities = _context.ClinicPatientIdentities
             .AsNoTracking();
@@ -75,10 +81,12 @@ public class PatientPortalQueriesHandler :
                join organization in _context.Organizations
                    on patient.OrganizationId equals organization.Id
                where organization.IsActive
-               select new PatientPortalResponse(
-                   patient.Id,
-                   organization.Id,
-                   organization.Name);
+            select new OwnedPatientIdentity
+{
+    Id = patient.Id,
+    OrganizationId = organization.Id,
+    OrganizationName = organization.Name
+};
     }
 
     // List the patient's own authorized identities
@@ -99,10 +107,14 @@ public class PatientPortalQueriesHandler :
                 p.Id.CompareTo(request.AfterId.Value) > 0);
         }
 
-        var items = await query
-            .OrderBy(p => p.Id)
-            .Take(limit + 1)
-            .ToListAsync(cancellationToken);
+       var items = await query
+    .OrderBy(p => p.Id)
+    .Take(limit + 1)
+    .Select(p => new PatientPortalResponse(
+        p.Id,
+        p.OrganizationId,
+        p.OrganizationName))
+    .ToListAsync(cancellationToken);
 
         var hasMore = items.Count > limit;
 
@@ -119,10 +131,14 @@ public class PatientPortalQueriesHandler :
         GetPatientPortalIdentityQuery request,
         CancellationToken cancellationToken)
     {
-        return await GetOwnedIdentities(request.Principal)
-            .Where(p =>
-                p.OrganizationId == request.OrganizationId &&
-                p.Id == request.PatientIdentityId)
-            .SingleOrDefaultAsync(cancellationToken);
+      return await GetOwnedIdentities(request.Principal)
+    .Where(p =>
+        p.OrganizationId == request.OrganizationId &&
+        p.Id == request.PatientIdentityId)
+    .Select(p => new PatientPortalResponse(
+        p.Id,
+        p.OrganizationId,
+        p.OrganizationName))
+    .SingleOrDefaultAsync(cancellationToken);
     }
 }

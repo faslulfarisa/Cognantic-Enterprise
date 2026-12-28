@@ -1,6 +1,7 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import Header from './components/Header'
 import AuthModal from './components/AuthModal'
+import type { AuthCompletion } from './components/AuthModal'
 import HomePage from './pages/HomePage'
 import PatientPage from './pages/patient/PatientPage'
 import AdminPage from './pages/admin/AdminPage'
@@ -30,14 +31,96 @@ const App: React.FC = () => {
 
   const [view, setView] = useState<ViewType>('home')
   const [authOpen, setAuthOpen] = useState(false)
-  const [pendingRole, setPendingRole] =
-    useState<AuthRole>('patient')
+  const [authCompletion, setAuthCompletion] = useState<AuthCompletion | null>(null)
+  const [authVersion, setAuthVersion] = useState(0)
+  const [authLinkError, setAuthLinkError] = useState<string | null>(null)
+  const [pendingRole, setPendingRole] =useState<AuthRole>('patient')
+  // Receive enrollment and recovery links without exposing
+// challenge values as visible form fields.
+useEffect(() => {
+  const handleAuthLink = () => {
+    const fragment = window.location.hash.slice(1)
 
-  // Role selection represents navigation intent only.
-  const openAuth = (role: AuthRole) => {
-    setPendingRole(role)
+    if (!fragment) return
+
+    const params = new URLSearchParams(fragment)
+
+    if (
+      !params.has('auth') &&
+      !params.has('challengeId') &&
+      !params.has('token')
+    ) {
+      return
+    }
+
+    // Remove sensitive fragment values from the current URL.
+    window.history.replaceState(
+      window.history.state,
+      '',
+      window.location.pathname + window.location.search
+    )
+
+    const mode = params.get('auth')
+    const challengeId = params.get('challengeId')
+    const token = params.get('token')
+
+    const guidPattern =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
+
+    if (
+      (mode !== 'enrollment' && mode !== 'reset') ||
+      params.getAll('auth').length !== 1 ||
+      params.getAll('challengeId').length !== 1 ||
+      params.getAll('token').length !== 1 ||
+      !challengeId ||
+      !guidPattern.test(challengeId) ||
+      !token ||
+      !token.trim() ||
+      token.length > 4096
+    ) {
+      setAuthCompletion(null)
+      setAuthOpen(false)
+      setView('home')
+      setAuthLinkError(
+        'Invalid enrollment or recovery link. Request a new authorized link.'
+      )
+      return
+    }
+
+    setAuthLinkError(null)
+    setAuthCompletion({
+      mode,
+      challengeId,
+      token,
+    })
+
+    setView('home')
+    setPendingRole('patient')
+    setAuthVersion(previous => previous + 1)
     setAuthOpen(true)
   }
+
+  handleAuthLink()
+
+  window.addEventListener('hashchange', handleAuthLink)
+
+  return () => {
+    window.removeEventListener('hashchange', handleAuthLink)
+  }
+}, [])
+
+  // Role selection represents navigation intent only.
+ const openAuth = (role: AuthRole) => {
+  setAuthCompletion(null)
+  setAuthLinkError(null)
+  setPendingRole(role)
+  setAuthOpen(true)
+}
+
+const closeAuth = () => {
+  setAuthCompletion(null)
+  setAuthOpen(false)
+}
 
   // Authentication identity comes from the backend.
   const handleAuthSuccess = (authenticatedUser: AuthUser) => {
@@ -54,8 +137,7 @@ const App: React.FC = () => {
 
   const handleLogout = async () => {
     setView('home')
-    setAuthOpen(false)
-
+    closeAuth()
     try {
       await logout()
     } catch {
@@ -194,17 +276,27 @@ const App: React.FC = () => {
           </button>
         </div>
       )}
-
+      {authLinkError && (
+  <div
+    role="alert"
+    style={{ padding: 16, textAlign: 'center', color: '#dc2626' }}
+  >
+    {authLinkError}
+  </div>
+)}
       <main className="content-viewport" key={view}>
         {renderView()}
       </main>
 
       {authOpen && (
-        <AuthModal
-          onClose={() => setAuthOpen(false)}
-          onSuccess={handleAuthSuccess}
-        />
-      )}
+  <AuthModal
+    key={authVersion}
+    completion={authCompletion}
+    onDiscardCompletion={() => setAuthCompletion(null)}
+    onClose={closeAuth}
+    onSuccess={handleAuthSuccess}
+  />
+)}
     </div>
   )
 }

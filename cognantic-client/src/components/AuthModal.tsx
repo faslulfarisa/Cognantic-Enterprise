@@ -5,8 +5,16 @@ import { useAuth } from '../context/AuthContext'
 
 type AuthMode = 'login' | 'forgot' | 'reset' | 'enrollment'
 
+export type AuthCompletion = {
+  mode: 'reset' | 'enrollment'
+  challengeId: string
+  token: string
+}
+
 interface Props {
   role?: AuthRole
+  completion?: AuthCompletion | null
+  onDiscardCompletion?: () => void
   onClose: () => void
   onSuccess: (user: AuthUser) => void
 }
@@ -19,7 +27,12 @@ const LogoMark: React.FC = () => (
   </svg>
 )
 
-const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
+const AuthModal: React.FC<Props> = ({
+  completion,
+  onDiscardCompletion,
+  onClose,
+  onSuccess,
+}) => {
   const {
     login,
     forgotPassword,
@@ -32,11 +45,12 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
 
   const dialogRef = useRef<HTMLDivElement>(null)
 
-  const [mode, setMode] = useState<AuthMode>('login')
+  const [mode, setMode] = useState<AuthMode>(
+    completion?.mode ?? 'login'
+  )
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
-  const [challengeId, setChallengeId] = useState('')
-  const [token, setToken] = useState('')
+
   const [newPassword, setNewPassword] = useState('')
   const [confirmPw, setConfirmPw] = useState('')
   const [successMsg, setSuccessMsg] = useState<string | null>(null)
@@ -56,13 +70,11 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
     setLocalError(null)
     setSuccessMsg(null)
     setPassword('')
-    setChallengeId('')
-    setToken('')
     setNewPassword('')
     setConfirmPw('')
+    onDiscardCompletion?.()
     setMode(nextMode)
   }
-
   const handleSubmit = async (event: React.FormEvent) => {
     event.preventDefault()
 
@@ -90,6 +102,13 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
         return
       }
 
+      if (!completion || completion.mode !== mode) {
+        setLocalError(
+          'Open the authorized enrollment or recovery link.'
+        )
+        return
+      }
+
       if (newPassword !== confirmPw) {
         setLocalError('Passwords do not match.')
         return
@@ -97,14 +116,14 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
 
       if (mode === 'reset') {
         await resetPassword(
-          challengeId.trim(),
-          token.trim(),
+          completion.challengeId,
+          completion.token,
           newPassword
         )
       } else {
         await completeEnrollment(
-          challengeId.trim(),
-          token.trim(),
+          completion.challengeId,
+          completion.token,
           newPassword
         )
       }
@@ -338,47 +357,6 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
 
             {isCompletion && (
               <>
-                <p style={{ fontSize: 13 }}>
-                  Enter the challenge ID and token provided
-                  through the authorized recovery or enrollment
-                  process.
-                </p>
-
-                <div className="form-group">
-                  <label className="label" htmlFor="auth-challenge">
-                    Challenge ID
-                  </label>
-
-                  <input
-                    id="auth-challenge"
-                    className="input"
-                    type="text"
-                    autoComplete="off"
-                    required
-                    value={challengeId}
-                    onChange={event =>
-                      setChallengeId(event.target.value)
-                    }
-                  />
-                </div>
-
-                <div className="form-group">
-                  <label className="label" htmlFor="auth-token">
-                    Secure Token
-                  </label>
-
-                  <input
-                    id="auth-token"
-                    className="input"
-                    type="password"
-                    autoComplete="off"
-                    maxLength={4096}
-                    required
-                    value={token}
-                    onChange={event => setToken(event.target.value)}
-                  />
-                </div>
-
                 <div className="form-group">
                   <label className="label" htmlFor="auth-new-password">
                     New Password
@@ -436,24 +414,18 @@ const AuthModal: React.FC<Props> = ({ onClose, onSuccess }) => {
                   Forgot Password?
                 </button>
 
-                <button
-                  type="button"
-                  onClick={() => switchMode('enrollment')}
-                  style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-                >
-                  Complete Account Enrollment
-                </button>
+                <p style={{ fontSize: 13 }}>
+                  To complete account enrollment, open the
+                  authorized enrollment link provided to you.
+                </p>
               </>
             )}
 
             {mode === 'forgot' && (
-              <button
-                type="button"
-                onClick={() => switchMode('reset')}
-                style={{ background: 'none', border: 'none', cursor: 'pointer' }}
-              >
-                I have recovery instructions
-              </button>
+              <p style={{ fontSize: 13 }}>
+                Open the authorized recovery link to set
+                your new password.
+              </p>
             )}
 
             {mode !== 'login' && (
